@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import "./category.css";
 
 export default function Categories() {
   const [categories, setCategories] = useState([]);
@@ -9,9 +11,10 @@ export default function Categories() {
     fetch("https://ayurdhan.com/ayurdhan-mobile-api/index.php/User/getAllTypes")
       .then((res) => res.json())
       .then((data) => {
-        console.log("API Data:", data);
-        setCategories(data.data);    // 👈 only array
-        setBaseUrl(data.base_url);   // 👈 base_url for images
+        if (Array.isArray(data.data)) {
+          setCategories(data.data);
+          setBaseUrl(data.base_url);
+        }
       })
       .catch((err) => console.error("Fetch Error:", err));
   }, []);
@@ -23,22 +26,21 @@ export default function Categories() {
       </h2>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6 justify-center">
-        {categories.map((cat, index) => (
-          <motion.div
-            key={cat.id || index}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition cursor-pointer text-center p-4"
-          >
-            <img
-              src={baseUrl + cat.image} // 👈 build image URL
-              alt={cat.name || cat.type_name}
-              className="w-20 h-20 mx-auto rounded-full object-cover mb-3"
-            />
-            <p className="font-medium text-gray-700">
-              {cat.name || cat.type_name}
-            </p>
-          </motion.div>
+        {categories.map((cat) => (
+          <Link key={cat.category_id} to={`/products/${cat.category_id}`}>
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition cursor-pointer text-center p-4"
+            >
+              <img
+                src={baseUrl + cat.category_image}
+                alt={cat.category_name}
+                className="w-20 h-20 mx-auto rounded-full object-cover mb-3"
+              />
+              <p className="font-medium text-gray-700">{cat.category_name}</p>
+            </motion.div>
+          </Link>
         ))}
       </div>
     </div>

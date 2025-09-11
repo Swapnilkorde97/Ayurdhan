@@ -1,0 +1,103 @@
+/* Container */
+.p-8 {
+  padding: 2rem;
+}
+
+/* Title */
+.text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+.font-bold {
+  font-weight: 700;
+}
+.text-center {
+  text-align: center;
+}
+.text-green-700 {
+  color: #2f855a;
+}
+.mb-8 {
+  margin-bottom: 2rem;
+}
+
+/* Grid layout */
+.grid {
+  display: grid;
+  gap: 1.5rem;
+  justify-content: center;
+}
+.grid-cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (min-width: 640px) {
+  .sm\:grid-cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 768px) {
+  .md\:grid-cols-6 {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+.gap-6 {
+  gap: 1.5rem;
+}
+.justify-center {
+  justify-items: center;
+}
+
+/* Category Card */
+.bg-white {
+  background-color: white;
+}
+.rounded-2xl {
+  border-radius: 1rem;
+}
+.shadow-lg {
+  box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+}
+.hover\:shadow-xl:hover {
+  box-shadow: 0 20px 25px rgba(0,0,0,0.15);
+}
+.transition {
+  transition: all 0.3s ease;
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.text-center {
+  text-align: center;
+}
+.p-4 {
+  padding: 1rem;
+}
+
+/* Image styling */
+.w-20 {
+  width: 5rem;
+}
+.h-20 {
+  height: 5rem;
+}
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+.rounded-full {
+  border-radius: 9999px;
+}
+.object-cover {
+  object-fit: cover;
+}
+.mb-3 {
+  margin-bottom: 0.75rem;
+}
+
+/* Text */
+.font-medium {
+  font-weight: 500;
+}
+.text-gray-700 {
+  color: #4a5568;
+}
