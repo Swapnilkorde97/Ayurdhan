@@ -8,15 +8,21 @@ export default function Categories() {
   const [baseUrl, setBaseUrl] = useState("");
 
   useEffect(() => {
-    fetch("https://ayurdhan.com/ayurdhan-mobile-api/index.php/User/getAllTypes")
-      .then((res) => res.json())
-      .then((data) => {
+    const fetchCategories = async () => {
+      try {
+        const res = await fetch("https://ayurdhan.com/ayurdhan-mobile-api/index.php/User/getAllTypes");
+        const data = await res.json();
+
         if (Array.isArray(data.data)) {
           setCategories(data.data);
           setBaseUrl(data.base_url);
         }
-      })
-      .catch((err) => console.error("Fetch Error:", err));
+      } catch (err) {
+        console.error("Fetch Error:", err);
+      }
+    };
+
+    fetchCategories();
   }, []);
 
   return (

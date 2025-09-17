@@ -1,0 +1,147 @@
+/* Base Styling */
+.footer {
+  width: 100%;
+  margin: 0;
+  padding: 40px 0;
+  background-color: #0c0630;
+  color: #ffffff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-sizing: border-box;
+  overflow-x: hidden; /* Prevent horizontal scroll */
+ margin-top: 100px;
+  
+}
+
+/* Footer Container */
+.footer-container {
+  width: 120%;
+  max-width: 1600px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 0 20px; /* Side padding inside container */
+  box-sizing: border-box;
+}
+
+/* Each Section */
+.footer-section {
+  flex: 1 1 250px;
+  min-width: 200px;
+}
+
+.footer-section h3 {
+  font-size: 1.2em;
+  margin-bottom: 15px;
+  border-bottom: 2px solid limegreen;
+  padding-bottom: 5px;
+  transition: all 0.3s ease-in-out;
+}
+
+.footer-section h3:hover {
+  color: limegreen;
+  cursor: default;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-section ul li {
+  margin: 8px 0;
+}
+
+.footer-section ul li a {
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-section ul li a:hover {
+  color: limegreen;
+  padding-left: 5px;
+}
+
+/* Logo */
+.footer-logo {
+  width: 100px;
+  margin-bottom: 15px;
+}
+
+/* Bottom Bar */
+.footer-bottom {
+  border-top: 1px solid #333;
+  margin-top: 40px;
+  padding: 20px 20px 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+.footer-bottom p {
+  margin: 0;
+  font-size: 0.9em;
+}
+
+.footer-bottom a {
+  color: #ffffff;
+  margin-left: 10px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-bottom a:hover {
+  color: limegreen;
+}
+
+/* App Store Buttons */
+.app-store-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.app-store-buttons img {
+  width: 140px;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.app-store-buttons img:hover {
+  transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    padding: 0 16px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 16px 0;
+  }
+
+  .app-store-buttons {
+    flex-direction: column;
+  }
+
+  .app-store-buttons img {
+    width: 120px;
+    margin-top: 10px;
+  }
+}
+.footer-logo {
+  max-width: 180px;
+  width: 100%;
+  height: auto;
+}

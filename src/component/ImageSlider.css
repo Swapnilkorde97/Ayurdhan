@@ -1,10 +1,17 @@
+/* ImageSlider.css */
 .slider-container {
-  width: 100%;
-  margin-top: 70px; /* leave space for fixed navbar */
+  width: 100vw;
+ 
+  margin-top: 80px;
+ 
+ 
 }
 
 .slider-image {
-  width: 100%;
-  height: 80vh; /* Full screen height minus navbar */
+  width: 100vw;
+  height: 100%;
   object-fit: cover;
+  display: block;
+  margin: 0;
+  padding: 0;
 }

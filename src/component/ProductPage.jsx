@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
-import "./ProductPage.css"; // 👈 include CSS file
+import { useParams } from "react-router-dom";
+import "./ProductPage.css";
 
 export default function ProductPage() {
   const { categoryId } = useParams();
@@ -9,29 +9,35 @@ export default function ProductPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(
-      "https://ayurdhan.com/ayurdhan-mobile-api/index.php/User/getProductListbyCategory",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: new URLSearchParams({ category_id: categoryId }),
-      }
-    )
-      .then((res) => res.json())
-      .then((data) => {
+    const fetchProducts = async () => {
+      try {
+        const response = await fetch(
+          "https://ayurdhan.com/ayurdhan-mobile-api/index.php/User/getProductListbyCategory",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded",
+            },
+            body: new URLSearchParams({ category_id: categoryId }),
+          }
+        );
+
+        const data = await response.json();
         setProducts(data.data || []);
         setBaseUrl(data.base_url || "https://ayurdhan.com/uploads/product/");
+      } catch (error) {
+        console.error("Error fetching products:", error);
+      } finally {
         setLoading(false);
-      })
-      .catch((err) => {
-        console.error("Error fetching products:", err);
-        setLoading(false);
-      });
+      }
+    };
+
+    fetchProducts();
   }, [categoryId]);
 
-  if (loading) return <div className="text-center p-8">Loading products...</div>;
+  if (loading) {
+    return <div className="text-center p-8">Loading products...</div>;
+  }
 
   return (
     <div className="p-8">
@@ -42,33 +48,46 @@ export default function ProductPage() {
       <div className="product-grid">
         {products.map((product) => (
           <div key={product.product_id} className="product-card">
-            {/* Discount Badge */}
             {product.j_discount > 0 && (
               <div className="discount-badge">{product.j_discount}% OFF</div>
             )}
 
-            {/* Product Image */}
             <img
               src={baseUrl + product.product_image}
               alt={product.product_name}
               className="product-image"
             />
 
-            {/* Product Details */}
             <h3 className="product-title">{product.product_name}</h3>
             <p className="product-mrp">MRP: ₹{product.product_mrp}</p>
-            <p className="product-description">
-              {product.description || "No description available"}
-            </p>
+
+
+
+            
+  <input
+    type="checkbox"
+    id={`toggle-${product.product_id}`}
+    className="toggle-description"
+  />
+  <div
+    className="description-container"
+    dangerouslySetInnerHTML={{
+      __html: product.description || "No description available",
+    }}
+  ></div>
+  <label
+    htmlFor={`toggle-${product.product_id}`}
+    className="toggle-label"
+  ></label>
+
+
+
+
+
+
+
           </div>
         ))}
-      </div>
-
-      {/* Back Button */}
-      <div className="text-center mt-8">
-        <Link to="/" className="back-button">
-          ← Back to Categories
-        </Link>
       </div>
     </div>
   );

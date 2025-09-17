@@ -29,6 +29,12 @@
   gap: 20px;
 }
 
+/* Remove underline from links */
+.navbar-links a {
+  text-decoration: none;
+  color: inherit;
+}
+
 .navbar-links li {
   cursor: pointer;
   font-weight: 500;

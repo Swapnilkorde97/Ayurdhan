@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { Link } from 'react-router-dom';
+
 import { FaUserCircle, FaShoppingCart, FaBars, FaTimes } from "react-icons/fa";
 import "./Navbar.css";
 import Logo from "./Images/Logo.png";
@@ -19,15 +21,18 @@ const Navbar = () => {
       </div>
 
       <ul className={`navbar-links ${menuOpen ? "active" : ""}`}>
-        <li>Home</li>
-        <li>About Us</li>
-        <li>Media</li>
-        <li>Blog</li>
-        <li>FAQ</li>
-        <li>Products</li>
-        <li>Contact</li>
-        <li>Dudhkandi</li>
-        <li>Became A Partner</li>
+         <li><Link to="/">Home</Link></li>
+
+         <Link to="/about">AboutUs</Link>
+        <li><Link to="/media">Media</Link></li>
+        <li><Link to="/blog">Blog</Link></li>
+        <li><Link to="/faq">FAQ</Link></li>
+       <li><Link to="/products">Products</Link></li>
+       <li><Link to="/contact">Contact</Link></li>
+       <li><Link to="/dudhkandi">Dudhkandi</Link></li>
+      <li><Link to="/partner">Become A Partner</Link></li>
+       <li><Link to="/login">Login</Link></li>
+
       </ul>
 
       <div className="navbar-icons">
@@ -37,6 +42,8 @@ const Navbar = () => {
           <span className="cart-count">0</span>
         </div>
       </div>
+
+      
     </nav>
   );
 };

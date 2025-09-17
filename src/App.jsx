@@ -3,8 +3,13 @@ import Navbar from './component/Navbar';
 import './App.css';
 import ImageSlider from "./component/ImageSlider";
 import Categories from './component/category';
-import ContactPage from './component/contact';
 import ProductPage from "./component/ProductPage";
+import AboutUs from "./Pages/AboutUs";
+import Footer from "./Footer/Footer";
+import Login from "./LoginPage/Login";
+import Blogs from "./Pages/Blogs";
+
+
 
 function App() {
   return (
@@ -20,17 +25,24 @@ function App() {
               <ImageSlider />
               <br />
               <Categories />
+              
             </>
           } 
         />
-
-        {/* Contact Route */}
-        <Route path="/contact" element={<ContactPage />} />
+         <Route path="/blog" element={<Blogs />} />
+       <Route path="/about" element={<AboutUs />} />
+        <Route path="/login" element={<Login />} />
+        
+       
 
         {/* ✅ Product Page Route */}
         <Route path="/products/:categoryId" element={<ProductPage />} />
+       
       </Routes>
+      <Footer/>
+      
     </Router>
+   
   );
 }
 
