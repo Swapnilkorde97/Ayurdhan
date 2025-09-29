@@ -1,6 +1,6 @@
 import React from 'react';
 import './AboutUs.css'; // Create this CSS file or add styles
-import Blogs from './Blogs';
+
 
 
 
@@ -27,7 +27,7 @@ const AboutUs = () => {
           </p>
         </div>
       </div>
-    <Blogs/>
+   
    
  
     </div>

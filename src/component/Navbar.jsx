@@ -25,7 +25,7 @@ const Navbar = () => {
 
          <Link to="/about">AboutUs</Link>
         <li><Link to="/media">Media</Link></li>
-        <li><Link to="/blog">Blog</Link></li>
+        <li><Link to="/blogs">Blog</Link></li>
         <li><Link to="/faq">FAQ</Link></li>
        <li><Link to="/products">Products</Link></li>
        <li><Link to="/contact">Contact</Link></li>

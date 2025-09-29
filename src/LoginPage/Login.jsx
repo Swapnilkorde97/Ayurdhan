@@ -2,97 +2,97 @@ import React, { useState } from "react";
 import "./Login.css";
 
 const Login = () => {
-  const [mobileNumber, setMobileNumber] = useState("");
+  const [memberCode, setMemberCode] = useState("");
   const [password, setPassword] = useState("");
-  const [errors, setErrors] = useState({});
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
 
-  const validate = () => {
-    const newErrors = {};
-
-    // Validate mobile number
-    if (!/^\d{10}$/.test(mobileNumber)) {
-      newErrors.mobileNumber = "Invalid mobile number. Must be 10 digits.";
-    }
-
-    // Validate password
-    if (password.length < 6) {
-      newErrors.password = "Password must be at least 6 characters long.";
-    }
-
-    setErrors(newErrors);
-
-    // Return true if no errors
-    return Object.keys(newErrors).length === 0;
-  };
-
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
+    setSuccess("");
 
-    if (validate()) {
-      console.log("Mobile Number:", mobileNumber);
-      console.log("Password:", password);
-      alert("Login successful!");
+    try {
+      const response = await fetch(
+        "https://ayurdhan.com/ayurdhan-mobile-api/index.php/User/memberLogin",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            mobile: memberCode,
+            password: password,
+          }),
+        }
+      );
+
+      const data = await response.json();
+      console.log("API Response:", data);
+
+      if (response.ok) {
+        setSuccess("Login successful ✅");
+        // TODO: save token or redirect user
+      } else {
+        setError(data.message || "Something went wrong ❌");
+      }
+    } catch (err) {
+      console.error("Error:", err);
+      setError("Failed to connect to server ❌");
     }
   };
 
   return (
     <div className="login-container">
-      <form className="login-form" onSubmit={handleSubmit}>
+      <div className="login-card">
         <img
           src="https://ayurdhan.com/assets/img/logo/ayur.png"
           alt="Ayurdhan Wellness"
           className="login-logo"
         />
 
-        <label htmlFor="mobileNumber" className="login-label">
-          Mobile Number *
-        </label>
-        <input
-          id="mobileNumber"
-          type="tel"
-          placeholder="Enter Mobile Number"
-          value={mobileNumber}
-          onChange={(e) => setMobileNumber(e.target.value)}
-          className="login-input"
-          required
-        />
-        {errors.mobileNumber && (
-          <p className="error-text">{errors.mobileNumber}</p>
-        )}
+        <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label>Member Code *</label>
+            <input
+              type="text"
+              placeholder="Enter Member Code"
+              value={memberCode}
+              onChange={(e) => setMemberCode(e.target.value)}
+              
+              required
+            />
+          </div>
 
-        <label htmlFor="password" className="login-label">
-          Password *
-        </label>
-        <input
-          id="password"
-          type="password"
-          placeholder="Enter Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="login-input"
-          required
-        />
-        {errors.password && (
-          <p className="error-text">{errors.password}</p>
-        )}
+          <div className="form-group">
+            <label>Password *</label>
+            <input
+              type="password"
+              placeholder="Enter Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              minLength={6}
+              maxLength={10}
+              required
+            />
+          </div>
 
-        <div className="login-forgot-password-container">
-          <a href="#" className="login-forgot-password">
-            Forgot Password ?
-          </a>
-        </div>
+          <div className="forgot-password">
+            <a href="#">Forgot Password ?</a>
+          </div>
 
-        <button type="submit" className="login-button">
-          Sign in
-        </button>
+          <button type="submit" className="btn-login">
+            Sign in
+          </button>
 
-        <p className="login-signup-text">
-          Don’t have an account yet?{" "}
-          <a href="#" className="login-signup-link">
-            Sign up
-          </a>
-        </p>
-      </form>
+          {error && <p className="error-text">{error}</p>}
+          {success && <p className="success-text">{success}</p>}
+
+          <p className="signup-text">
+            Don’t have an account yet? <a href="#">Sign up</a>
+          </p>
+        </form>
+      </div>
     </div>
   );
 };

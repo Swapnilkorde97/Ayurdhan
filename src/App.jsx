@@ -8,6 +8,7 @@ import AboutUs from "./Pages/AboutUs";
 import Footer from "./Footer/Footer";
 import Login from "./LoginPage/Login";
 import Blogs from "./Pages/Blogs";
+import BlogDetails from "./Pages/BlogDetails";
 
 
 
@@ -29,9 +30,15 @@ function App() {
             </>
           } 
         />
-         <Route path="/blog" element={<Blogs />} />
+
+              <Route path="/blogs" element={<Blogs />} />
+        <Route path="/blogs/:id" element={<BlogDetails />} />
+
+
+
        <Route path="/about" element={<AboutUs />} />
         <Route path="/login" element={<Login />} />
+        
         
        
 
